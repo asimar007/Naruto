@@ -6,10 +6,7 @@
   :root {
     --background: 0 0% 3.9%;
     --foreground: 0 0% 98%;
-    --card: 0 0% 3.9%;
-    --card-foreground: 0 0% 98%;
     --border: 0 0% 14.9%;
-    --radius: 0.5rem;
   }
 
   * {
@@ -28,17 +25,22 @@
 }
 
 @layer utilities {
-  /* Hide scrollbar across browsers while keeping functionality */
-  .scrollbar-hide {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none;
+  /* Entrance animation. Slide distance comes from --slide-from on the element,
+     stagger from its animation-delay. */
+  @keyframes slide-in {
+    from {
+      opacity: 0;
+      transform: translateX(var(--slide-from, 0));
+    }
   }
 
-  /* Smooth GPU-composited scrolling on iOS */
-  .scroll-smooth-ios {
-    -webkit-overflow-scrolling: touch;
+  .slide-in {
+    animation: slide-in 0.55s ease-out backwards;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .slide-in {
+      animation: none;
+    }
   }
 }

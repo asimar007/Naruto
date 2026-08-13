@@ -1,9 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { useRef, useState } from "react";
 import { QuoteCard } from "./quote-card";
-import { useEffect, useRef, useState } from "react";
 
 const quotes = [
   "Believe it!",
@@ -14,52 +13,23 @@ const quotes = [
   "The moment people come to know love, they run the risk of carrying hate.",
 ];
 
-// Animation variants defined once outside the component — no re-creation on render
-const containerVariants = {
-  hidden: {},
-  show: {
-    transition: { staggerChildren: 0.15 },
-  },
-};
-
-const itemVariants = (direction: number) => ({
-  hidden: { opacity: 0, x: direction },
-  show: {
-    opacity: 1,
-    x: 0,
-    transition: { duration: 0.55, ease: "easeOut" },
-  },
-});
-
 export default function NarutoInspiration() {
   const [isPlaying, setIsPlaying] = useState(false);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-
-  useEffect(() => {
-    const audio = new Audio("/naruto.mp3");
-    audio.volume = 0.2;
-    audio.loop = true;
-    audioRef.current = audio;
-
-    // Cleanup on unmount
-    return () => {
-      audio.pause();
-      audio.src = "";
-    };
-  }, []);
+  const audioRef = useRef<HTMLAudioElement>(null);
 
   const toggleAudio = () => {
-    if (!audioRef.current) return;
-    if (isPlaying) {
-      audioRef.current.pause();
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.volume = 0.2;
+    if (audio.paused) {
+      audio.play();
     } else {
-      audioRef.current.play();
+      audio.pause();
     }
-    setIsPlaying((prev) => !prev);
   };
 
   return (
-    <div className="relative w-screen h-[100dvh] overflow-hidden">
+    <div className="relative h-[100dvh] w-screen overflow-hidden">
       {/* Background image — optimized by Next.js */}
       <Image
         src="/naruto.jpg"
@@ -72,82 +42,77 @@ export default function NarutoInspiration() {
       />
 
       {/* Dark overlay for readability */}
-      <div className="absolute inset-0 bg-black/20 z-[1]" />
+      <div className="absolute inset-0 z-[1] bg-black/20" />
+
+      {/* isPlaying tracks the element's own events, so it can't drift out of
+          sync when play() is rejected by the browser. */}
+      <audio
+        ref={audioRef}
+        src="/naruto.mp3"
+        loop
+        onPlay={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
+      />
 
       {/* Content layer */}
       <div className="absolute inset-0 z-10 flex flex-col p-4 sm:p-6 md:p-8">
         {/* Audio toggle */}
-        <motion.button
+        <button
           onClick={toggleAudio}
           aria-label={isPlaying ? "Pause music" : "Play music"}
-          className="absolute top-4 right-4 z-20 bg-orange-500/80 hover:bg-orange-500 p-2.5 rounded-full transition-colors duration-200 touch-manipulation"
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.92 }}
+          className="absolute right-4 top-4 z-20 touch-manipulation rounded-full bg-orange-500/80 p-2.5 transition-transform duration-200 hover:scale-110 hover:bg-orange-500 active:scale-95"
         >
-          {isPlaying ? (
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="white"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <rect x="6" y="4" width="4" height="16" />
-              <rect x="14" y="4" width="4" height="16" />
-            </svg>
-          ) : (
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="white"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="white"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            {isPlaying ? (
+              <>
+                <rect x="6" y="4" width="4" height="16" />
+                <rect x="14" y="4" width="4" height="16" />
+              </>
+            ) : (
               <polygon points="5 3 19 12 5 21 5 3" />
-            </svg>
-          )}
-        </motion.button>
+            )}
+          </svg>
+        </button>
 
         {/* NARUTO badge */}
-        <motion.div
-          initial={{ x: -80, opacity: 0 }}
-          animate={{ x: 0, opacity: 1 }}
-          transition={{ duration: 0.45, ease: "easeOut" }}
-          className="bg-orange-500 px-3 py-1 sm:px-4 sm:py-2 rounded-full -rotate-12 self-start shrink-0 mb-3 sm:mb-4"
+        <div
+          className="slide-in mb-3 shrink-0 -rotate-12 self-start rounded-full bg-orange-500 px-3 py-1 sm:mb-4 sm:px-4 sm:py-2"
+          style={{ "--slide-from": "-80px" } as React.CSSProperties}
         >
-          <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-white drop-shadow-lg leading-tight">
+          <h1 className="text-xl font-bold leading-tight text-white drop-shadow-lg sm:text-2xl md:text-3xl lg:text-4xl">
             NARUTO
           </h1>
-        </motion.div>
+        </div>
 
         {/* Quotes — scrollable, no overflow clipping content */}
-        <motion.div
-          className="flex-1 overflow-y-auto overflow-x-hidden"
-          style={{ WebkitOverflowScrolling: "touch" }}
-          variants={containerVariants}
-          initial="hidden"
-          animate="show"
-        >
-          <div className="flex flex-col gap-4 sm:gap-5 py-2 pb-6">
+        <div className="flex-1 overflow-y-auto overflow-x-hidden">
+          <div className="flex flex-col gap-4 py-2 pb-6 sm:gap-5">
             {quotes.map((quote, index) => (
-              <motion.div
+              <div
                 key={index}
-                custom={index % 2 === 0 ? -60 : 60}
-                variants={itemVariants(index % 2 === 0 ? -60 : 60)}
+                className="slide-in"
+                style={
+                  {
+                    "--slide-from": index % 2 === 0 ? "-60px" : "60px",
+                    animationDelay: `${index * 0.15}s`,
+                  } as React.CSSProperties
+                }
               >
                 <QuoteCard quote={quote} index={index} />
-              </motion.div>
+              </div>
             ))}
           </div>
-        </motion.div>
+        </div>
       </div>
     </div>
   );
