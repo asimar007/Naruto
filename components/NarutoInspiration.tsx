@@ -41,8 +41,12 @@ export default function NarutoInspiration() {
           </h1>
         </div>
 
-        {/* Quotes — scrollable, no overflow clipping content */}
-        <div className="flex-1 overflow-y-auto overflow-x-hidden">
+        {/* Quotes: own scroll box, focusable so keyboard users can scroll it */}
+        <div
+          tabIndex={0}
+          aria-label="Quotes"
+          className="flex-1 overflow-y-auto overflow-x-hidden"
+        >
           <div className="flex flex-col gap-4 py-2 pb-6 sm:gap-5">
             {quotes.map((quote, index) => (
               <div
