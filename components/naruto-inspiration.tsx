@@ -22,14 +22,15 @@ export default function NarutoInspiration() {
     if (!audio) return;
     audio.volume = 0.2;
     if (audio.paused) {
-      audio.play();
+      // Rejected when the browser blocks playback; isPlaying follows the events.
+      audio.play().catch(() => {});
     } else {
       audio.pause();
     }
   };
 
   return (
-    <div className="relative h-[100dvh] w-screen overflow-hidden">
+    <div className="relative h-dvh w-screen overflow-hidden">
       {/* Background image — optimized by Next.js */}
       <Image
         src="/naruto.jpg"
@@ -37,12 +38,11 @@ export default function NarutoInspiration() {
         fill
         className="object-cover object-center brightness-75"
         sizes="100vw"
-        priority
-        quality={75}
+        preload
       />
 
       {/* Dark overlay for readability */}
-      <div className="absolute inset-0 z-[1] bg-black/20" />
+      <div className="absolute inset-0 z-1 bg-black/20" />
 
       {/* isPlaying tracks the element's own events, so it can't drift out of
           sync when play() is rejected by the browser. */}
@@ -60,7 +60,7 @@ export default function NarutoInspiration() {
         <button
           onClick={toggleAudio}
           aria-label={isPlaying ? "Pause music" : "Play music"}
-          className="absolute right-4 top-4 z-20 touch-manipulation rounded-full bg-orange-500/80 p-2.5 transition-transform duration-200 hover:scale-110 hover:bg-orange-500 active:scale-95"
+          className="absolute right-4 top-4 z-20 cursor-pointer touch-manipulation rounded-full bg-orange-500/80 p-2.5 transition-transform duration-200 hover:scale-110 hover:bg-orange-500 active:scale-95"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
