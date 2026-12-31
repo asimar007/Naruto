@@ -33,7 +33,7 @@ export default function NarutoInspiration() {
     <div className="relative h-dvh w-screen overflow-hidden">
       {/* Background image — optimized by Next.js */}
       <Image
-        src="/naruto.jpg"
+        src="/naruto.webp"
         alt="Naruto in a dynamic pose"
         fill
         className="object-cover object-center brightness-75"
