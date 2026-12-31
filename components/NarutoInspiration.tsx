@@ -13,19 +13,16 @@ const quotes = [
 
 export default function NarutoInspiration() {
   return (
-    <div className="relative h-dvh w-screen overflow-hidden">
-      {/* Background image — optimized by Next.js */}
+    <div className="relative h-dvh overflow-hidden">
+      {/* Background image, optimized by Next.js and darkened for readability */}
       <Image
         src="/naruto.webp"
         alt="Naruto in a dynamic pose"
         fill
-        className="object-cover object-center brightness-75"
+        className="object-cover object-center brightness-60"
         sizes="100vw"
         preload
       />
-
-      {/* Dark overlay for readability */}
-      <div className="absolute inset-0 z-1 bg-black/20" />
 
       {/* Content layer */}
       <div className="absolute inset-0 z-10 flex flex-col p-4 sm:p-6 md:p-8">
@@ -49,18 +46,7 @@ export default function NarutoInspiration() {
         >
           <div className="flex flex-col gap-4 py-2 pb-6 sm:gap-5">
             {quotes.map((quote, index) => (
-              <div
-                key={index}
-                className="slide-in"
-                style={
-                  {
-                    "--slide-from": index % 2 === 0 ? "-60px" : "60px",
-                    animationDelay: `${index * 0.15}s`,
-                  } as React.CSSProperties
-                }
-              >
-                <QuoteCard quote={quote} index={index} />
-              </div>
+              <QuoteCard key={index} quote={quote} index={index} />
             ))}
           </div>
         </div>
