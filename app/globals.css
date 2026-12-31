@@ -1,39 +1,116 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: hsl(0 0% 3.9%);
-  --color-foreground: hsl(0 0% 98%);
-  --color-border: hsl(0 0% 14.9%);
+  --color-shu: #b3311c;
+  --color-paper: #fbf9f5;
+  --color-sumi: #1c1512;
+  --color-lacquer: #1f1714;
+  --color-lacquer-deep: #110c0a;
+  --color-lacquer-top: #2e2320;
+  --color-gold: #e0b45c;
+  --color-bamboo: #d9c08a;
+
+  --font-sans: var(--font-shippori), ui-sans-serif, system-ui, sans-serif;
+  --font-brush: var(--font-yuji), var(--font-shippori), serif;
 }
 
 @layer base {
-  * {
-    @apply border-border;
-  }
-
-  html,
-  body {
-    @apply bg-background text-foreground;
-    /* Prevent layout shift and overscroll bounce on iOS */
-    overflow: hidden;
-    overscroll-behavior: none;
+  html {
+    background-color: var(--color-shu);
+    color: var(--color-paper);
     -webkit-tap-highlight-color: transparent;
   }
-}
 
-/* Entrance animation. Slide distance comes from --slide-from on the element,
-   stagger from its animation-delay. */
-@keyframes slide-in {
-  from {
-    opacity: 0;
-    transform: translateX(var(--slide-from, 0));
+  body {
+    overscroll-behavior: none;
+  }
+
+  ::selection {
+    background-color: var(--color-sumi);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-paper);
+    outline-offset: 4px;
+  }
+
+  .slip :focus-visible {
+    outline-color: var(--color-sumi);
+  }
+
+  /* The slip takes focus only so screen readers land on the quote. */
+  .slip:focus {
+    outline: none;
   }
 }
 
-@utility slide-in {
-  animation: slide-in 0.55s ease-out backwards;
+/* Fortune slip: vermilion double frame, two fold creases, soft lift off the field */
+.slip {
+  box-shadow:
+    inset 0 0 0 2px var(--color-shu),
+    inset 0 0 0 6px var(--color-paper),
+    inset 0 0 0 7px var(--color-shu),
+    0 24px 48px -18px rgb(40 6 2 / 0.55);
+  background-image:
+    linear-gradient(to bottom, transparent calc(33.3% - 1px), rgb(28 21 18 / 0.06) 33.3%, transparent calc(33.3% + 1px)),
+    linear-gradient(to bottom, transparent calc(66.6% - 1px), rgb(28 21 18 / 0.06) 66.6%, transparent calc(66.6% + 1px));
+}
 
-  @media (prefers-reduced-motion: reduce) {
+/* The draw: box shakes, stick rises through the hole, slip unfolds top-down */
+@keyframes shake {
+  0%, 100% { rotate: 0deg; }
+  15% { rotate: -9deg; }
+  30% { rotate: 8deg; }
+  45% { rotate: -7deg; }
+  60% { rotate: 6deg; }
+  75% { rotate: -3deg; }
+}
+
+@keyframes unfold {
+  from {
+    clip-path: inset(0 0 100% 0);
+    translate: 0 -10px;
+  }
+}
+
+@keyframes sway {
+  0%, 100% { rotate: -10deg; }
+  50% { rotate: 10deg; }
+}
+
+.box-art {
+  transform-origin: 50% 90%;
+}
+
+.shake {
+  animation: shake 0.9s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+.stick {
+  transition: translate 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stick-up {
+  translate: 0 -120px;
+}
+
+.unfold {
+  animation: unfold 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bell-sway {
+  transform-origin: 50% 10%;
+  animation: sway 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shake,
+  .unfold,
+  .bell-sway {
     animation: none;
+  }
+  .stick {
+    transition: none;
   }
 }

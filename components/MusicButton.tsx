@@ -29,28 +29,32 @@ export function MusicButton() {
         onPause={() => setIsPlaying(false)}
       />
       <button
+        type="button"
         onClick={toggleAudio}
         aria-label={isPlaying ? "Pause music" : "Play music"}
-        className="absolute right-4 top-4 z-20 cursor-pointer touch-manipulation rounded-full bg-orange-500/80 p-2.5 transition-transform duration-200 hover:scale-110 hover:bg-orange-500 active:scale-95"
+        aria-pressed={isPlaying}
+        className={`grid size-12 cursor-pointer touch-manipulation place-items-center rounded-full border border-gold/60 shadow-[0_8px_18px_-6px_rgba(40,6,2,0.6)] transition-[translate,scale,background-color,color] duration-200 hover:-translate-y-0.5 active:scale-95 ${
+          isPlaying ? "bg-gold text-lacquer" : "bg-lacquer text-gold"
+        }`}
       >
+        {/* Suzu shrine bell; it sways while the music plays */}
         <svg
-          width="20"
-          height="20"
           viewBox="0 0 24 24"
+          width="24"
+          height="24"
           fill="none"
-          stroke="white"
-          strokeWidth="2.5"
+          stroke="currentColor"
+          strokeWidth="1.75"
           strokeLinecap="round"
           strokeLinejoin="round"
+          aria-hidden="true"
+          className={isPlaying ? "bell-sway" : ""}
         >
-          {isPlaying ? (
-            <>
-              <rect x="6" y="4" width="4" height="16" />
-              <rect x="14" y="4" width="4" height="16" />
-            </>
-          ) : (
-            <polygon points="5 3 19 12 5 21 5 3" />
-          )}
+          <path d="M12 2.5v2.5" />
+          <circle cx="12" cy="14" r="7" />
+          <path d="M5.4 12h13.2" />
+          <path d="M12 16.5v4.5" />
+          <circle cx="12" cy="16.5" r="1.1" fill="currentColor" />
         </svg>
       </button>
     </>
