@@ -37,8 +37,7 @@ export default function NarutoInspiration() {
         fill
         className="object-cover object-center brightness-75"
         sizes="100vw"
-        priority
-        quality={75}
+        preload
       />
 
       {/* Dark overlay for readability */}
@@ -60,7 +59,7 @@ export default function NarutoInspiration() {
         <button
           onClick={toggleAudio}
           aria-label={isPlaying ? "Pause music" : "Play music"}
-          className="absolute right-4 top-4 z-20 touch-manipulation rounded-full bg-orange-500/80 p-2.5 transition-transform duration-200 hover:scale-110 hover:bg-orange-500 active:scale-95"
+          className="absolute right-4 top-4 z-20 cursor-pointer touch-manipulation rounded-full bg-orange-500/80 p-2.5 transition-transform duration-200 hover:scale-110 hover:bg-orange-500 active:scale-95"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
