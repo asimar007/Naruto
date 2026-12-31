@@ -9,7 +9,6 @@ export function MusicButton() {
   const toggleAudio = () => {
     const audio = audioRef.current;
     if (!audio) return;
-    audio.volume = 0.2;
     if (audio.paused) {
       // Rejected when the browser blocks playback; isPlaying follows the events.
       audio.play().catch(() => {});
@@ -20,10 +19,12 @@ export function MusicButton() {
 
   return (
     <>
+      {/* Volume is baked into the file: iOS ignores audio.volume. */}
       <audio
         ref={audioRef}
-        src="/naruto.mp3"
+        src="/naruto.m4a"
         loop
+        preload="none"
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
       />
