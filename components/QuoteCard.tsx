@@ -4,7 +4,7 @@ const styles = [
     justify: "justify-center",
     offset: "",
     color: "text-yellow-300",
-    rotation: "rotate-0",
+    rotation: "",
   },
   {
     justify: "justify-end",
@@ -31,7 +31,15 @@ export function QuoteCard({ quote, index }: { quote: string; index: number }) {
   const style = styles[index % styles.length];
 
   return (
-    <div className={`flex w-full ${style.justify}`}>
+    <div
+      className={`slide-in flex w-full ${style.justify}`}
+      style={
+        {
+          "--slide-from": index % 2 === 0 ? "-60px" : "60px",
+          animationDelay: `${index * 0.15}s`,
+        } as React.CSSProperties
+      }
+    >
       <div
         className={`w-[92%] sm:w-[75%] md:w-[62%] rounded-xl border border-white/15 bg-black/50 transition-transform duration-200 hover:scale-[1.02] active:scale-[0.99] ${style.rotation} ${style.offset}`}
       >

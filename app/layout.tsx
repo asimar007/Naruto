@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Naruto",
-  description: "Created By Asim ",
+  description: "Naruto quotes to keep you going. Believe it!",
   icons: {
     icon: "/naruto.png",
   },
