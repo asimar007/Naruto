@@ -30,7 +30,7 @@ export default function NarutoInspiration() {
   };
 
   return (
-    <div className="relative h-[100dvh] w-screen overflow-hidden">
+    <div className="relative h-dvh w-screen overflow-hidden">
       {/* Background image — optimized by Next.js */}
       <Image
         src="/naruto.jpg"
@@ -42,7 +42,7 @@ export default function NarutoInspiration() {
       />
 
       {/* Dark overlay for readability */}
-      <div className="absolute inset-0 z-[1] bg-black/20" />
+      <div className="absolute inset-0 z-1 bg-black/20" />
 
       {/* isPlaying tracks the element's own events, so it can't drift out of
           sync when play() is rejected by the browser. */}
