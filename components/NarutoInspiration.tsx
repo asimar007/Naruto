@@ -1,7 +1,5 @@
-"use client";
-
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { MusicButton } from "./MusicButton";
 import { QuoteCard } from "./QuoteCard";
 
 const quotes = [
@@ -14,21 +12,6 @@ const quotes = [
 ];
 
 export default function NarutoInspiration() {
-  const [isPlaying, setIsPlaying] = useState(false);
-  const audioRef = useRef<HTMLAudioElement>(null);
-
-  const toggleAudio = () => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    audio.volume = 0.2;
-    if (audio.paused) {
-      // Rejected when the browser blocks playback; isPlaying follows the events.
-      audio.play().catch(() => {});
-    } else {
-      audio.pause();
-    }
-  };
-
   return (
     <div className="relative h-dvh w-screen overflow-hidden">
       {/* Background image — optimized by Next.js */}
@@ -44,45 +27,9 @@ export default function NarutoInspiration() {
       {/* Dark overlay for readability */}
       <div className="absolute inset-0 z-1 bg-black/20" />
 
-      {/* isPlaying tracks the element's own events, so it can't drift out of
-          sync when play() is rejected by the browser. */}
-      <audio
-        ref={audioRef}
-        src="/naruto.mp3"
-        loop
-        onPlay={() => setIsPlaying(true)}
-        onPause={() => setIsPlaying(false)}
-      />
-
       {/* Content layer */}
       <div className="absolute inset-0 z-10 flex flex-col p-4 sm:p-6 md:p-8">
-        {/* Audio toggle */}
-        <button
-          onClick={toggleAudio}
-          aria-label={isPlaying ? "Pause music" : "Play music"}
-          className="absolute right-4 top-4 z-20 cursor-pointer touch-manipulation rounded-full bg-orange-500/80 p-2.5 transition-transform duration-200 hover:scale-110 hover:bg-orange-500 active:scale-95"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="white"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            {isPlaying ? (
-              <>
-                <rect x="6" y="4" width="4" height="16" />
-                <rect x="14" y="4" width="4" height="16" />
-              </>
-            ) : (
-              <polygon points="5 3 19 12 5 21 5 3" />
-            )}
-          </svg>
-        </button>
+        <MusicButton />
 
         {/* NARUTO badge */}
         <div
