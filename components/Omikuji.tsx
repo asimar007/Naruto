@@ -73,7 +73,7 @@ export function Omikuji({ quotes }: { quotes: string[] }) {
         ref={slipRef}
         tabIndex={-1}
         aria-labelledby="slip-title"
-        className="slip unfold relative w-full max-w-[30rem] bg-paper px-7 pt-6 pb-5 text-sumi sm:px-10 sm:pt-8 sm:pb-6"
+        className="slip unfold relative w-full max-w-120 bg-paper px-7 pt-6 pb-5 text-sumi sm:px-10 sm:pt-8 sm:pb-6"
       >
         <p aria-hidden="true" className="mb-4 bg-shu py-1 text-center font-brush text-lg tracking-[0.6em] text-paper">
           御神籤
@@ -98,7 +98,7 @@ export function Omikuji({ quotes }: { quotes: string[] }) {
           <button
             type="button"
             onClick={draw}
-            className="cursor-pointer text-base text-shu underline decoration-1 underline-offset-[6px] transition-colors hover:text-sumi"
+            className="cursor-pointer text-base text-shu underline decoration-1 underline-offset-6 transition-colors hover:text-sumi"
           >
             Draw again
           </button>
