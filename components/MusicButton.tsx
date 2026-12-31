@@ -34,7 +34,6 @@ export function MusicButton() {
         className="absolute right-4 top-4 z-20 cursor-pointer touch-manipulation rounded-full bg-orange-500/80 p-2.5 transition-transform duration-200 hover:scale-110 hover:bg-orange-500 active:scale-95"
       >
         <svg
-          xmlns="http://www.w3.org/2000/svg"
           width="20"
           height="20"
           viewBox="0 0 24 24"

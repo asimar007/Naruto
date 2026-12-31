@@ -19,7 +19,7 @@ export default function NarutoInspiration() {
         src="/naruto.webp"
         alt="Naruto in a dynamic pose"
         fill
-        className="object-cover object-center brightness-60"
+        className="object-cover brightness-60"
         sizes="100vw"
         preload
       />
