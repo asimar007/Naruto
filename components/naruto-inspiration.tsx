@@ -22,7 +22,8 @@ export default function NarutoInspiration() {
     if (!audio) return;
     audio.volume = 0.2;
     if (audio.paused) {
-      audio.play();
+      // Rejected when the browser blocks playback; isPlaying follows the events.
+      audio.play().catch(() => {});
     } else {
       audio.pause();
     }
