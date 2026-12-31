@@ -1,1 +1,1 @@
-export { default } from "@/components/naruto-inspiration";
+export { default } from "@/components/NarutoInspiration";

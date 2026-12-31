@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { QuoteCard } from "./quote-card";
+import { QuoteCard } from "./QuoteCard";
 
 const quotes = [
   "Believe it!",
